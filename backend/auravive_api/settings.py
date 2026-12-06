@@ -21,6 +21,11 @@ def env_list(name, default=""):
     ]
 
 
+# Public URLs of the deployed services on Render.
+FRONTEND_URL = "https://auravive-web.onrender.com"
+API_HOST = "auravive-api.onrender.com"
+
+
 # ============================================================
 # SECURITY
 # ============================================================
@@ -41,7 +46,7 @@ if not SECRET_KEY:
 
 ALLOWED_HOSTS = env_list(
     "ALLOWED_HOSTS",
-    "localhost,127.0.0.1,auravive-p1cr.onrender.com",
+    f"localhost,127.0.0.1,{API_HOST}",
 )
 
 # Render provides the service hostname automatically.
@@ -99,7 +104,8 @@ MIDDLEWARE = [
 # CORS
 # ============================================================
 
-CORS_ALLOWED_ORIGINS = ["https://auravive1.onrender.com"]
+# Origins must include the scheme and have no trailing slash.
+CORS_ALLOWED_ORIGINS = [FRONTEND_URL]
 
 if DEBUG:
     CORS_ALLOWED_ORIGINS += [
@@ -121,7 +127,7 @@ CORS_ALLOW_CREDENTIALS = True
 # CSRF
 # ============================================================
 
-CSRF_TRUSTED_ORIGINS = ["https://auravive1.onrender.com"]
+CSRF_TRUSTED_ORIGINS = [FRONTEND_URL]
 
 if DEBUG:
     CSRF_TRUSTED_ORIGINS += [
