@@ -3,6 +3,7 @@ from rest_framework.routers import DefaultRouter
 
 from . import views
 from . import ai_views
+from . import circle_views
 
 
 router = DefaultRouter()
@@ -13,7 +14,7 @@ router.register(r'goals', views.GoalViewSet, basename='goal')
 router.register(r'mindfulness', views.MindfulnessActivityViewSet, basename='mindfulness')
 router.register(r'mindfulness-sessions', views.MindfulnessSessionViewSet, basename='mindfulness-session')
 router.register(r'posts', views.CommunityPostViewSet, basename='post')
-router.register(r'circles', views.SupportCircleViewSet, basename='circle')
+router.register(r'circles', circle_views.SupportCircleViewSet, basename='circle')
 router.register(r'resources', views.ResourceViewSet, basename='resource')
 router.register(r'courses', views.CourseViewSet, basename='course')
 router.register(r'psychologists', views.PsychologistViewSet, basename='psychologist')

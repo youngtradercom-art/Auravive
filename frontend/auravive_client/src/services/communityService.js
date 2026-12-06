@@ -37,10 +37,38 @@ export const communityService = {
     return response.data;
   },
 
+  // Sends a post to the moderators. It stays hidden while it is reviewed.
+  reportPost: async (id) => {
+    const response = await api.post(`/posts/${id}/report/`);
+    return response.data;
+  },
+
   // Support Circles
   getCircles: async (params = {}) => {
     const response = await api.get('/circles/', { params });
     return response.data;
+  },
+
+  // The server sends circles in pages of 10, so keep asking until done.
+  getAllCircles: async () => {
+    const circles = [];
+
+    for (let page = 1; page <= 20; page += 1) {
+      const response = await api.get('/circles/', { params: { page } });
+      const data = response.data;
+
+      if (Array.isArray(data)) {
+        return data;
+      }
+
+      circles.push(...(data.results || []));
+
+      if (!data.next) {
+        break;
+      }
+    }
+
+    return circles;
   },
 
   joinCircle: async (id) => {
@@ -52,8 +80,6 @@ export const communityService = {
     const response = await api.post(`/circles/${id}/leave/`);
     return response.data;
   },
-
-  // Live Chat (WebSocket will be handled separately)
 };
 
 export default communityService;
