@@ -4,12 +4,14 @@ from rest_framework.routers import DefaultRouter
 from . import views
 from . import ai_views
 from . import circle_views
+from . import journal_views
+from . import mood_views
 
 
 router = DefaultRouter()
 
-router.register(r'moods', views.MoodViewSet, basename='mood')
-router.register(r'journals', views.JournalEntryViewSet, basename='journal')
+router.register(r'moods', mood_views.MoodViewSet, basename='mood')
+router.register(r'journals', journal_views.JournalEntryViewSet, basename='journal')
 router.register(r'goals', views.GoalViewSet, basename='goal')
 router.register(r'mindfulness', views.MindfulnessActivityViewSet, basename='mindfulness')
 router.register(r'mindfulness-sessions', views.MindfulnessSessionViewSet, basename='mindfulness-session')

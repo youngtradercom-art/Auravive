@@ -17,17 +17,12 @@ export const journeyService = {
   },
 
   updateEntry: async (id, data) => {
-    const response = await api.put(`/journals/${id}/`, data);
+    const response = await api.patch(`/journals/${id}/`, data);
     return response.data;
   },
 
   deleteEntry: async (id) => {
     const response = await api.delete(`/journals/${id}/`);
-    return response.data;
-  },
-
-  getCategories: async () => {
-    const response = await api.get('/journals/categories/');
     return response.data;
   },
 
@@ -42,7 +37,7 @@ export const journeyService = {
   },
 
   updateGoal: async (id, data) => {
-    const response = await api.put(`/goals/${id}/`, data);
+    const response = await api.patch(`/goals/${id}/`, data);
     return response.data;
   },
 
@@ -57,7 +52,7 @@ export const journeyService = {
   },
 
   updateGoalProgress: async (id, data) => {
-    const response = await api.post(`/goals/${id}/progress/`, data);
+    const response = await api.post(`/goals/${id}/add_progress/`, data);
     return response.data;
   },
 };
