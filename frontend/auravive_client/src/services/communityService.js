@@ -13,7 +13,13 @@ export const communityService = {
   },
 
   createPost: async (data) => {
-    const response = await api.post('/posts/', data);
+    // Photos and videos take longer to send, especially on slow connections.
+    const isUpload = typeof FormData !== 'undefined' && data instanceof FormData;
+    const response = await api.post(
+      '/posts/',
+      data,
+      isUpload ? { timeout: 300000 } : undefined
+    );
     return response.data;
   },
 
