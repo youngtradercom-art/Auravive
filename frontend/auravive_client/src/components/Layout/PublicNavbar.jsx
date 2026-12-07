@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { Bars3Icon, XMarkIcon, HeartIcon } from '@heroicons/react/24/outline';
+import { Bars3Icon, XMarkIcon } from '@heroicons/react/24/outline';
 
 const PublicNavbar = () => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -16,7 +16,6 @@ const PublicNavbar = () => {
             <span className="text-2xl font-bold bg-gradient-to-r from-indigo-600 via-purple-600 to-pink-600 bg-clip-text text-transparent">
               Auravive
             </span>
-            {/* Softer, solid brand color instead of heavy gradient */}
             <span className="hidden sm:inline text-xs bg-indigo-50 text-indigo-700 border border-indigo-100 px-2.5 py-0.5 rounded-full font-medium">
               Mental Wellness
             </span>
@@ -48,21 +47,6 @@ const PublicNavbar = () => {
             >
               FAQ
             </Link>
-            <Link 
-              to="/contact" 
-              className="text-gray-600 dark:text-gray-300 hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors font-medium"
-            >
-              Contact
-            </Link>
-            
-            {/* Donate: Outline button with a subtle pink text/icon */}
-            <Link
-              to="/donate"
-              className="px-4 py-2 border border-rose-200 text-rose-500 rounded-xl hover:bg-rose-50 hover:border-rose-300 transition-all font-medium flex items-center gap-1.5"
-            >
-              <HeartIcon className="w-5 h-5" /> 
-              Donate
-            </Link>
 
             <button
               onClick={() => navigate('/login')}
@@ -71,7 +55,6 @@ const PublicNavbar = () => {
               Sign In
             </button>
             
-            {/* Solid, trustworthy indigo instead of gradient. Draws the eye properly. */}
             <button
               onClick={() => navigate('/register')}
               className="px-6 py-2 bg-indigo-600 text-white rounded-xl hover:bg-indigo-700 transition-all font-medium shadow-md shadow-indigo-200/50 dark:shadow-indigo-900/30"
@@ -127,22 +110,7 @@ const PublicNavbar = () => {
             >
               FAQ
             </Link>
-            <Link 
-              to="/contact" 
-              className="block text-gray-700 dark:text-gray-300 hover:text-indigo-600 font-medium"
-            >
-              Contact
-            </Link>
-            
-            {/* Mobile Donate matches the new outline style */}
-            <Link 
-              to="/donate" 
-              className="flex items-center gap-2 w-max px-4 py-2 border border-rose-200 text-rose-500 rounded-xl font-medium"
-            >
-              <HeartIcon className="w-5 h-5" />
-              Donate
-            </Link>
-            
+
             <div className="flex flex-col space-y-3 pt-4 border-t border-gray-200/50 dark:border-gray-700/50">
               <button
                 onClick={() => navigate('/login')}
