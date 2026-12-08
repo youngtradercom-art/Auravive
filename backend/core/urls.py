@@ -3,6 +3,7 @@ from rest_framework.routers import DefaultRouter
 
 from . import views
 from . import ai_views
+from . import chat_views
 from . import circle_views
 from . import community_views
 from . import journal_views
@@ -26,6 +27,18 @@ router.register(r'bookings', views.BookingViewSet, basename='booking')
 
 urlpatterns = [
     path('', include(router.urls)),
+
+    path(
+        'circles/<int:circle_id>/chat/',
+        chat_views.CircleChatView.as_view(),
+        name='circle-chat'
+    ),
+
+    path(
+        'chat/messages/<int:message_id>/report/',
+        chat_views.ChatMessageReportView.as_view(),
+        name='chat-message-report'
+    ),
 
     path(
         'ai/chat/',

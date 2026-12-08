@@ -1,7 +1,10 @@
 from django.contrib import admin
+from django.db.models import Count
 
 from .models import (
     Booking,
+    ChatMessage,
+    ChatMessageReport,
     Comment,
     CommunityPost,
     Course,
@@ -16,7 +19,10 @@ from .models import (
 
 # PRIVACY NOTE: moods, journal entries, goals, mindfulness sessions and AI
 # chats are deliberately NOT registered here. They are users' private mental
-# health data, and staff should not be able to browse them.
+# health data, and staff should not be able to browse them. Support circle
+# chat messages ARE shown, because moderators must be able to review reports
+# and messages that suggest someone may be in crisis. The Privacy Policy must
+# say so.
 
 
 # ============ ADMIN ACTIONS ============
@@ -45,6 +51,21 @@ def mark_cancelled(modeladmin, request, queryset):
     queryset.exclude(status__in=['completed', 'cancelled']).update(
         status='cancelled'
     )
+
+
+@admin.action(description='Hide selected chat messages')
+def hide_messages(modeladmin, request, queryset):
+    queryset.update(is_hidden=True)
+
+
+@admin.action(description='Restore selected chat messages')
+def restore_messages(modeladmin, request, queryset):
+    queryset.update(is_hidden=False)
+
+
+@admin.action(description='Mark selected messages as reviewed')
+def mark_reviewed(modeladmin, request, queryset):
+    queryset.update(needs_review=False)
 
 
 # ============ PROFESSIONALS AND BOOKINGS ============
@@ -118,6 +139,44 @@ class SupportCircleAdmin(admin.ModelAdmin):
     @admin.display(description='Members')
     def member_count(self, obj):
         return obj.members.count()
+
+
+@admin.register(ChatMessage)
+class ChatMessageAdmin(admin.ModelAdmin):
+    # Messages that need review come first.
+    list_display = (
+        'short_content', 'user', 'circle', 'needs_review',
+        'is_hidden', 'report_count', 'created_at',
+    )
+    list_filter = ('needs_review', 'is_hidden', 'circle')
+    search_fields = ('content', 'user__email')
+    ordering = ('-needs_review', '-id')
+    raw_id_fields = ('user', 'circle')
+    list_select_related = ('user', 'circle')
+    readonly_fields = ('created_at',)
+    actions = [hide_messages, restore_messages, mark_reviewed]
+
+    def get_queryset(self, request):
+        return super().get_queryset(request).annotate(
+            report_total=Count('reports')
+        )
+
+    @admin.display(description='Reports', ordering='report_total')
+    def report_count(self, obj):
+        return obj.report_total
+
+    @admin.display(description='Message')
+    def short_content(self, obj):
+        if len(obj.content) > 80:
+            return obj.content[:80] + '...'
+        return obj.content
+
+
+@admin.register(ChatMessageReport)
+class ChatMessageReportAdmin(admin.ModelAdmin):
+    list_display = ('message', 'reporter', 'created_at')
+    raw_id_fields = ('message', 'reporter')
+    readonly_fields = ('created_at',)
 
 
 # ============ LEARNING CONTENT ============

@@ -1,4 +1,5 @@
 import React, { useMemo, useState } from 'react';
+import { Link } from 'react-router-dom';
 import {
   UsersIcon,
   UserPlusIcon,
@@ -7,6 +8,7 @@ import {
   XMarkIcon,
   ChevronDownIcon,
   ChevronRightIcon,
+  ChatBubbleLeftRightIcon,
 } from '@heroicons/react/24/outline';
 
 // Only the look of each group. The circles themselves come from the server.
@@ -189,28 +191,40 @@ const SupportCircleList = ({ circles = [], onJoin, onLeave }) => {
                           </div>
                         </div>
 
-                        <button
-                          type="button"
-                          disabled={busy}
-                          onClick={() => handleToggleMembership(circle)}
-                          className={`self-start sm:self-center px-4 py-2 rounded-lg text-sm font-medium transition-all flex items-center space-x-1 disabled:opacity-60 ${
-                            circle.is_member
-                              ? 'bg-gray-200 text-gray-700 hover:bg-gray-300'
-                              : 'bg-gradient-to-r from-indigo-600 to-purple-600 text-white hover:from-indigo-700 hover:to-purple-700 shadow-md'
-                          }`}
-                        >
-                          {circle.is_member ? (
-                            <>
-                              <UserMinusIcon className="w-4 h-4" />
-                              <span>{busy ? 'Leaving...' : 'Leave'}</span>
-                            </>
-                          ) : (
-                            <>
-                              <UserPlusIcon className="w-4 h-4" />
-                              <span>{busy ? 'Joining...' : 'Join'}</span>
-                            </>
+                        <div className="flex items-center gap-2 self-start sm:self-center">
+                          {circle.is_member && (
+                            <Link
+                              to={`/circles/${circle.id}/chat`}
+                              className="px-4 py-2 rounded-lg text-sm font-medium border-2 border-indigo-600 text-indigo-700 hover:bg-indigo-50 flex items-center space-x-1"
+                            >
+                              <ChatBubbleLeftRightIcon className="w-4 h-4" />
+                              <span>Open chat</span>
+                            </Link>
                           )}
-                        </button>
+
+                          <button
+                            type="button"
+                            disabled={busy}
+                            onClick={() => handleToggleMembership(circle)}
+                            className={`px-4 py-2 rounded-lg text-sm font-medium transition-all flex items-center space-x-1 disabled:opacity-60 ${
+                              circle.is_member
+                                ? 'bg-gray-200 text-gray-700 hover:bg-gray-300'
+                                : 'bg-gradient-to-r from-indigo-600 to-purple-600 text-white hover:from-indigo-700 hover:to-purple-700 shadow-md'
+                            }`}
+                          >
+                            {circle.is_member ? (
+                              <>
+                                <UserMinusIcon className="w-4 h-4" />
+                                <span>{busy ? 'Leaving...' : 'Leave'}</span>
+                              </>
+                            ) : (
+                              <>
+                                <UserPlusIcon className="w-4 h-4" />
+                                <span>{busy ? 'Joining...' : 'Join'}</span>
+                              </>
+                            )}
+                          </button>
+                        </div>
                       </div>
                     );
                   })}

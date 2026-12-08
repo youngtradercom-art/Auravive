@@ -455,3 +455,49 @@ class AIChatMessage(models.Model):
 
     def __str__(self):
         return f"{self.role} - Session {self.session_id}"
+
+
+# ============ SUPPORT CIRCLE CHAT ============
+class ChatMessage(models.Model):
+    """A message in a support circle's chat. Only circle members can read it."""
+
+    circle = models.ForeignKey(
+        'core.SupportCircle',
+        on_delete=models.CASCADE,
+        related_name='chat_messages',
+    )
+    user = models.ForeignKey(
+        'accounts.User',
+        on_delete=models.CASCADE,
+        related_name='chat_messages',
+    )
+    content = models.CharField(max_length=500)
+    # Hidden messages are not shown to members (reported, or hidden by staff).
+    is_hidden = models.BooleanField(default=False)
+    # Set when the message looks like a person may be in crisis.
+    needs_review = models.BooleanField(default=False)
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        ordering = ['id']
+        indexes = [models.Index(fields=['circle', 'id'])]
+
+    def __str__(self):
+        return f'{self.user_id} in circle {self.circle_id}: {self.content[:40]}'
+
+
+class ChatMessageReport(models.Model):
+    message = models.ForeignKey(
+        ChatMessage,
+        on_delete=models.CASCADE,
+        related_name='reports',
+    )
+    reporter = models.ForeignKey(
+        'accounts.User',
+        on_delete=models.CASCADE,
+        related_name='chat_reports',
+    )
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        unique_together = [('message', 'reporter')]

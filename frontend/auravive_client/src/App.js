@@ -33,10 +33,11 @@ const Mindfulness = lazy(() => import('./pages/Mindfulness/Mindfulness'));
 const Resources = lazy(() => import('./pages/Resources/Resources'));
 const Courses = lazy(() => import('./pages/Courses/Courses'));
 const Community = lazy(() => import('./pages/Community/Community'));
+const CircleChat = lazy(() => import('./pages/Community/CircleChat'));
 const GetHelp = lazy(() => import('./pages/GetHelp/GetHelp'));
 const NotFound = lazy(() => import('./pages/NotFound/NotFound'));
 
-// New Pages we just created
+// New Pages we created for the Public Layout
 const Services = lazy(() => import('./pages/Services/Services'));
 const FAQ = lazy(() => import('./pages/FAQ/FAQ'));
 
@@ -46,7 +47,7 @@ const PageLoader = () => (
     role="status"
     aria-live="polite"
   >
-    <div className="h-10 w-10 animate-spin rounded-full border-4 border-slate-200 border-t-emerald-500" />
+    <div className="h-10 w-10 animate-spin rounded-full border-4 border-slate-200 border-t-indigo-600" />
     <span className="sr-only">Loading</span>
   </div>
 );
@@ -79,7 +80,7 @@ const AppRoutes = () => {
             <Route path="/privacy" element={<Privacy />} />
             <Route path="/about" element={<About />} />
             
-            {/* Real Pages we created */}
+            {/* Real Public Pages we created */}
             <Route path="/services" element={<Services />} />
             <Route path="/faq" element={<FAQ />} />
 
@@ -106,6 +107,7 @@ const AppRoutes = () => {
               <Route path="/resources" element={<Resources />} />
               <Route path="/courses" element={<Courses />} />
               <Route path="/community" element={<Community />} />
+              <Route path="/circles/:circleId/chat" element={<CircleChat />} />
               <Route path="/get-help" element={<GetHelp />} />
             </Route>
           </Route>

@@ -4,16 +4,19 @@ from django.conf import settings
 from django.conf.urls.static import static
 from rest_framework_simplejwt.views import TokenRefreshView
 from accounts.views import CustomTokenObtainPairView, RegisterView, UserProfileView
+from core.status_views import media_status
 
 urlpatterns = [
+    # Must come before the admin site, which would otherwise catch this path.
+    path('admin/media-status/', media_status, name='media-status'),
     path('admin/', admin.site.urls),
-    
+
     # Auth endpoints
     path('api/auth/login/', CustomTokenObtainPairView.as_view(), name='token_obtain_pair'),
     path('api/auth/refresh/', TokenRefreshView.as_view(), name='token_refresh'),
     path('api/auth/register/', RegisterView.as_view(), name='register'),
     path('api/auth/profile/', UserProfileView.as_view(), name='profile'),
-    
+
     # API endpoints
     path('api/', include('core.urls')),
 ]
