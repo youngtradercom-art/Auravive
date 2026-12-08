@@ -18,6 +18,7 @@ import {
   UserCircleIcon,
   ShieldCheckIcon,
   LifebuoyIcon,
+  StarIcon,
 } from '@heroicons/react/24/outline';
 import PostCard from './components/PostCard';
 import PostForm from './components/PostForm';
@@ -71,9 +72,13 @@ const Community = () => {
 
   const loadCircles = useCallback(async () => {
     try {
-      setCircles(await communityService.getAllCircles());
+      const data = await communityService.getAllCircles();
+      // Safety guard: ensure we always store an array, never null/undefined/object
+      const safeData = Array.isArray(data) ? data : (data?.results ?? []);
+      setCircles(safeData);
     } catch (error) {
       toast.error(getErrorMessage(error, 'Could not load support circles.'));
+      setCircles([]); // Fallback to empty array so the page doesn't crash
     }
   }, []);
 
@@ -211,11 +216,15 @@ const Community = () => {
     );
   }
 
-  const popularCircles = [...circles]
+  // Safety guard: always work with arrays
+  const safeCircles = Array.isArray(circles) ? circles : [];
+  const safePosts = Array.isArray(posts) ? posts : [];
+
+  const popularCircles = [...safeCircles]
     .sort((a, b) => (b.members_count || 0) - (a.members_count || 0))
     .slice(0, 5);
 
-  const totalMemberships = circles.reduce(
+  const totalMemberships = safeCircles.reduce(
     (sum, circle) => sum + (circle.members_count || 0),
     0
   );
@@ -249,7 +258,7 @@ const Community = () => {
               </div>
               <div>
                 <p className="text-indigo-100 text-sm">Support Circles</p>
-                <p className="text-xl font-bold">{circles.length}</p>
+                <p className="text-xl font-bold">{safeCircles.length}</p>
               </div>
               <div>
                 <p className="text-indigo-100 text-sm">Circle Memberships</p>
@@ -332,7 +341,7 @@ const Community = () => {
           {/* Content */}
           {view === 'feed' ? (
             <div className="space-y-4">
-              {posts.length === 0 ? (
+              {safePosts.length === 0 ? (
                 <div className="bg-white rounded-2xl shadow-sm border border-gray-200 p-12 text-center">
                   <div className="max-w-md mx-auto">
                     <div className="w-24 h-24 bg-gradient-to-r from-indigo-100 to-purple-100 rounded-full flex items-center justify-center mx-auto mb-4">
@@ -359,7 +368,7 @@ const Community = () => {
                 </div>
               ) : (
                 <>
-                  {posts.map((post) => (
+                  {safePosts.map((post) => (
                     <PostCard
                       key={post.id}
                       post={post}
@@ -388,12 +397,12 @@ const Community = () => {
             </div>
           ) : view === 'circles' ? (
             <SupportCircleList
-              circles={circles}
+              circles={safeCircles}
               onJoin={handleJoinCircle}
               onLeave={handleLeaveCircle}
             />
           ) : (
-            <TrendingTopics posts={posts} />
+            <TrendingTopics posts={safePosts} />
           )}
         </div>
 
@@ -421,9 +430,7 @@ const Community = () => {
                     className="flex items-center justify-between p-2 hover:bg-gray-50 rounded-lg transition-colors"
                   >
                     <div className="flex items-center space-x-2 min-w-0">
-                      <span className="text-lg" aria-hidden="true">
-                        {circle.icon || '\u{1F31F}'}
-                      </span>
+                      <StarIcon className="w-4 h-4 text-amber-500 flex-shrink-0" />
                       <span className="text-sm text-gray-700 truncate">{circle.name}</span>
                     </div>
                     <span className="text-xs text-gray-500 flex-shrink-0">
