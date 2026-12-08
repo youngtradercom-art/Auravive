@@ -9,18 +9,23 @@ import {
   ChevronDownIcon,
   ChevronRightIcon,
   ChatBubbleLeftRightIcon,
+  SparklesIcon,
+  HeartIcon,
+  StarIcon,
+  GlobeAltIcon,
+  HandRaisedIcon,
 } from '@heroicons/react/24/outline';
 
 // Only the look of each group. The circles themselves come from the server.
 const CATEGORY_STYLES = {
-  'Mental Health Support': { icon: '\u{1F9E0}', color: 'from-blue-100 to-blue-200' },
-  Relationships: { icon: '\u{1F495}', color: 'from-pink-100 to-pink-200' },
-  'Life Challenges': { icon: '\u{1F31F}', color: 'from-orange-100 to-orange-200' },
-  'Disability Support': { icon: '\u267F', color: 'from-indigo-100 to-indigo-200' },
-  'Community Support': { icon: '\u{1F91D}', color: 'from-teal-100 to-teal-200' },
+  'Mental Health Support': { Icon: SparklesIcon, color: 'from-blue-100 to-blue-200' },
+  Relationships: { Icon: HeartIcon, color: 'from-pink-100 to-pink-200' },
+  'Life Challenges': { Icon: StarIcon, color: 'from-orange-100 to-orange-200' },
+  'Disability Support': { Icon: GlobeAltIcon, color: 'from-indigo-100 to-indigo-200' },
+  'Community Support': { Icon: HandRaisedIcon, color: 'from-teal-100 to-teal-200' },
 };
 
-const DEFAULT_STYLE = { icon: '\u{1F4AC}', color: 'from-gray-100 to-gray-200' };
+const DEFAULT_STYLE = { Icon: ChatBubbleLeftRightIcon, color: 'from-gray-100 to-gray-200' };
 
 const SupportCircleList = ({ circles = [], onJoin, onLeave }) => {
   const [searchTerm, setSearchTerm] = useState('');
@@ -125,6 +130,7 @@ const SupportCircleList = ({ circles = [], onJoin, onLeave }) => {
       <div className="space-y-4">
         {groups.map(([category, items]) => {
           const style = CATEGORY_STYLES[category] || DEFAULT_STYLE;
+          const CategoryIcon = style.Icon;
           const isOpen = !collapsed[category];
           const totalMembers = items.reduce(
             (sum, circle) => sum + (circle.members_count || 0),
@@ -143,9 +149,7 @@ const SupportCircleList = ({ circles = [], onJoin, onLeave }) => {
                 className="w-full flex items-center justify-between p-4 bg-gradient-to-r from-indigo-50 to-purple-50 hover:from-indigo-100 hover:to-purple-100 transition-colors"
               >
                 <div className="flex items-center space-x-3 min-w-0">
-                  <span className="text-lg" aria-hidden="true">
-                    {style.icon}
-                  </span>
+                  <CategoryIcon className="w-5 h-5 text-indigo-600 flex-shrink-0" />
                   <h3 className="font-semibold text-gray-900 truncate">{category}</h3>
                   <span className="text-xs bg-gray-200 text-gray-600 px-2 py-1 rounded-full flex-shrink-0">
                     {items.length} {items.length === 1 ? 'circle' : 'circles'}
@@ -175,10 +179,10 @@ const SupportCircleList = ({ circles = [], onJoin, onLeave }) => {
                       >
                         <div className="flex items-start space-x-3">
                           <div
-                            className={`w-12 h-12 flex-shrink-0 rounded-xl bg-gradient-to-r ${style.color} flex items-center justify-center text-2xl`}
+                            className={`w-12 h-12 flex-shrink-0 rounded-xl bg-gradient-to-r ${style.color} flex items-center justify-center`}
                             aria-hidden="true"
                           >
-                            {circle.icon || style.icon}
+                            <CategoryIcon className="w-6 h-6 text-gray-700" />
                           </div>
                           <div className="min-w-0">
                             <h4 className="font-medium text-gray-900">{circle.name}</h4>
