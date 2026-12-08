@@ -36,6 +36,10 @@ const Community = lazy(() => import('./pages/Community/Community'));
 const GetHelp = lazy(() => import('./pages/GetHelp/GetHelp'));
 const NotFound = lazy(() => import('./pages/NotFound/NotFound'));
 
+// New Pages we just created
+const Services = lazy(() => import('./pages/Services/Services'));
+const FAQ = lazy(() => import('./pages/FAQ/FAQ'));
+
 const PageLoader = () => (
   <div
     className="min-h-[50vh] flex items-center justify-center"
@@ -74,13 +78,15 @@ const AppRoutes = () => {
             <Route path="/terms" element={<Terms />} />
             <Route path="/privacy" element={<Privacy />} />
             <Route path="/about" element={<About />} />
+            
+            {/* Real Pages we created */}
+            <Route path="/services" element={<Services />} />
+            <Route path="/faq" element={<FAQ />} />
 
             {/* Crisis help must be reachable without logging in */}
             <Route path="/help" element={<GetHelp />} />
 
             {/* These still show the home page until real pages exist */}
-            <Route path="/services" element={<Home />} />
-            <Route path="/faq" element={<Home />} />
             <Route path="/contact" element={<Home />} />
             <Route path="/donate" element={<Home />} />
             <Route path="/cookies" element={<Home />} />

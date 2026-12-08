@@ -16,7 +16,7 @@ const PublicNavbar = () => {
             <span className="text-2xl font-bold bg-gradient-to-r from-indigo-600 via-purple-600 to-pink-600 bg-clip-text text-transparent">
               Auravive
             </span>
-            <span className="hidden sm:inline text-xs bg-gradient-to-r from-indigo-500 to-purple-500 text-white px-2 py-0.5 rounded-full">
+            <span className="hidden sm:inline text-xs bg-indigo-50 text-indigo-700 border border-indigo-100 px-2.5 py-0.5 rounded-full font-medium">
               Mental Wellness
             </span>
           </Link>
@@ -25,49 +25,39 @@ const PublicNavbar = () => {
           <div className="hidden md:flex items-center space-x-8">
             <Link 
               to="/about" 
-              className="text-gray-700 dark:text-gray-300 hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors font-medium"
+              className="text-gray-600 dark:text-gray-300 hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors font-medium"
             >
               About
             </Link>
             <Link 
               to="/services" 
-              className="text-gray-700 dark:text-gray-300 hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors font-medium"
+              className="text-gray-600 dark:text-gray-300 hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors font-medium"
             >
               Services
             </Link>
             <Link 
               to="/pricing" 
-              className="text-gray-700 dark:text-gray-300 hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors font-medium"
+              className="text-gray-600 dark:text-gray-300 hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors font-medium"
             >
               Pricing
             </Link>
             <Link 
               to="/faq" 
-              className="text-gray-700 dark:text-gray-300 hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors font-medium"
+              className="text-gray-600 dark:text-gray-300 hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors font-medium"
             >
               FAQ
             </Link>
-            <Link 
-              to="/contact" 
-              className="text-gray-700 dark:text-gray-300 hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors font-medium"
-            >
-              Contact
-            </Link>
-            <Link
-              to="/donate"
-              className="px-4 py-2 bg-gradient-to-r from-rose-500 to-pink-500 text-white rounded-xl hover:from-rose-600 hover:to-pink-600 transition-all font-medium shadow-lg shadow-rose-200/50 dark:shadow-rose-900/30"
-            >
-              ❤️ Donate
-            </Link>
+
             <button
               onClick={() => navigate('/login')}
-              className="px-4 py-2 text-indigo-600 dark:text-indigo-400 font-medium hover:text-indigo-700 dark:hover:text-indigo-300 transition-colors"
+              className="px-4 py-2 text-gray-600 dark:text-gray-300 font-medium hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors"
             >
               Sign In
             </button>
+            
             <button
               onClick={() => navigate('/register')}
-              className="px-6 py-2 bg-gradient-to-r from-indigo-600 to-purple-600 text-white rounded-xl hover:from-indigo-700 hover:to-purple-700 transition-all font-medium shadow-lg shadow-indigo-200/50 dark:shadow-indigo-900/30"
+              className="px-6 py-2 bg-indigo-600 text-white rounded-xl hover:bg-indigo-700 transition-all font-medium shadow-md shadow-indigo-200/50 dark:shadow-indigo-900/30"
             >
               Get Started
             </button>
@@ -95,53 +85,42 @@ const PublicNavbar = () => {
           exit={{ opacity: 0, y: -10 }}
           className="md:hidden bg-white/95 dark:bg-slate-900/95 backdrop-blur-md border-t border-gray-200/50 dark:border-gray-700/50 py-4 px-4 shadow-lg"
         >
-          <div className="space-y-3">
+          <div className="space-y-4"> 
             <Link 
               to="/about" 
-              className="block text-gray-700 dark:text-gray-300 hover:text-indigo-600 dark:hover:text-indigo-400 font-medium"
+              className="block text-gray-700 dark:text-gray-300 hover:text-indigo-600 font-medium"
             >
               About
             </Link>
             <Link 
               to="/services" 
-              className="block text-gray-700 dark:text-gray-300 hover:text-indigo-600 dark:hover:text-indigo-400 font-medium"
+              className="block text-gray-700 dark:text-gray-300 hover:text-indigo-600 font-medium"
             >
               Services
             </Link>
             <Link 
               to="/pricing" 
-              className="block text-gray-700 dark:text-gray-300 hover:text-indigo-600 dark:hover:text-indigo-400 font-medium"
+              className="block text-gray-700 dark:text-gray-300 hover:text-indigo-600 font-medium"
             >
               Pricing
             </Link>
             <Link 
               to="/faq" 
-              className="block text-gray-700 dark:text-gray-300 hover:text-indigo-600 dark:hover:text-indigo-400 font-medium"
+              className="block text-gray-700 dark:text-gray-300 hover:text-indigo-600 font-medium"
             >
               FAQ
             </Link>
-            <Link 
-              to="/contact" 
-              className="block text-gray-700 dark:text-gray-300 hover:text-indigo-600 dark:hover:text-indigo-400 font-medium"
-            >
-              Contact
-            </Link>
-            <Link 
-              to="/donate" 
-              className="block text-rose-500 font-medium"
-            >
-              ❤️ Donate
-            </Link>
-            <div className="flex flex-col space-y-2 pt-2 border-t border-gray-200/50 dark:border-gray-700/50">
+
+            <div className="flex flex-col space-y-3 pt-4 border-t border-gray-200/50 dark:border-gray-700/50">
               <button
                 onClick={() => navigate('/login')}
-                className="w-full py-2 text-indigo-600 dark:text-indigo-400 font-medium hover:bg-indigo-50 dark:hover:bg-indigo-900/20 rounded-xl transition-colors"
+                className="w-full py-2.5 text-gray-700 dark:text-gray-300 font-medium border border-gray-200 dark:border-gray-700 rounded-xl hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors"
               >
                 Sign In
               </button>
               <button
                 onClick={() => navigate('/register')}
-                className="w-full py-2 bg-gradient-to-r from-indigo-600 to-purple-600 text-white rounded-xl hover:from-indigo-700 hover:to-purple-700 font-medium transition-all"
+                className="w-full py-2.5 bg-indigo-600 text-white rounded-xl hover:bg-indigo-700 font-medium transition-all shadow-md"
               >
                 Get Started
               </button>
