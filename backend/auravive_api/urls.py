@@ -4,11 +4,12 @@ from django.conf import settings
 from django.conf.urls.static import static
 from rest_framework_simplejwt.views import TokenRefreshView
 from accounts.views import CustomTokenObtainPairView, RegisterView, UserProfileView
-from core.status_views import media_status
+from core.status_views import billing_status, media_status
 
 urlpatterns = [
-    # Must come before the admin site, which would otherwise catch this path.
+    # These must come before the admin site, which would otherwise catch them.
     path('admin/media-status/', media_status, name='media-status'),
+    path('admin/billing-status/', billing_status, name='billing-status'),
     path('admin/', admin.site.urls),
 
     # Auth endpoints

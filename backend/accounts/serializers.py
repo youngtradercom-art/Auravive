@@ -9,12 +9,24 @@ class UserSerializer(serializers.ModelSerializer):
         model = User
         fields = [
             'id', 'email', 'username', 'first_name', 'last_name',
-            'profile_picture', 'bio', 'plan_type', 'joined_date',
-            'last_active', 'email_notifications', 'push_notifications',
+            'profile_picture', 'bio', 'plan_type', 'premium_until',
+            'joined_date', 'last_active',
+            'email_notifications', 'push_notifications',
         ]
-        # plan_type must only change through the payment flow or the admin,
+        # The plan only changes through a confirmed payment or the admin,
         # never through a profile update.
-        read_only_fields = ['id', 'plan_type', 'joined_date', 'last_active']
+        read_only_fields = [
+            'id', 'plan_type', 'premium_until', 'joined_date', 'last_active',
+        ]
+
+    def to_representation(self, instance):
+        data = super().to_representation(instance)
+
+        # A Premium period that has ended must never show as Premium.
+        if instance.plan_type == 'premium' and not instance.is_premium:
+            data['plan_type'] = 'free'
+
+        return data
 
 
 class RegisterSerializer(serializers.ModelSerializer):

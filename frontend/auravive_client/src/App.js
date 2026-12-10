@@ -34,6 +34,7 @@ const Resources = lazy(() => import('./pages/Resources/Resources'));
 const Courses = lazy(() => import('./pages/Courses/Courses'));
 const Community = lazy(() => import('./pages/Community/Community'));
 const CircleChat = lazy(() => import('./pages/Community/CircleChat'));
+const Checkout = lazy(() => import('./pages/Checkout/Checkout'));
 const GetHelp = lazy(() => import('./pages/GetHelp/GetHelp'));
 const NotFound = lazy(() => import('./pages/NotFound/NotFound'));
 
@@ -108,6 +109,8 @@ const AppRoutes = () => {
               <Route path="/courses" element={<Courses />} />
               <Route path="/community" element={<Community />} />
               <Route path="/circles/:circleId/chat" element={<CircleChat />} />
+               <Route path="/checkout" element={<Checkout />} />
+               
               <Route path="/get-help" element={<GetHelp />} />
             </Route>
           </Route>

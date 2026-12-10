@@ -501,3 +501,46 @@ class ChatMessageReport(models.Model):
 
     class Meta:
         unique_together = [('message', 'reporter')]
+
+# ============ PREMIUM PAYMENTS (M-PESA) ============
+class Payment(models.Model):
+    """One attempt to pay for Premium with M-Pesa."""
+
+    STATUS_CHOICES = [
+        ('pending', 'Waiting for the customer'),
+        ('paid', 'Paid'),
+        ('failed', 'Failed'),
+        ('cancelled', 'Cancelled by the customer'),
+        ('expired', 'No answer from M-Pesa'),
+    ]
+
+    # Kept (not deleted) if an account is removed, because payment records
+    # may have to be kept for accounting and tax.
+    user = models.ForeignKey(
+        'accounts.User',
+        on_delete=models.SET_NULL,
+        null=True,
+        related_name='payments',
+    )
+    plan = models.CharField(max_length=30)
+    amount = models.PositiveIntegerField(help_text='Whole Kenyan shillings')
+    days = models.PositiveIntegerField(help_text='Days of Premium this buys')
+    phone = models.CharField(max_length=15)
+    status = models.CharField(max_length=12, choices=STATUS_CHOICES, default='pending')
+    environment = models.CharField(max_length=12, default='sandbox')
+    merchant_request_id = models.CharField(max_length=64, blank=True)
+    checkout_request_id = models.CharField(max_length=64, blank=True, db_index=True)
+    mpesa_receipt = models.CharField(max_length=32, null=True, blank=True, unique=True)
+    result_code = models.IntegerField(null=True, blank=True)
+    result_desc = models.CharField(max_length=255, blank=True)
+    raw_callback = models.JSONField(null=True, blank=True)
+    applied_at = models.DateTimeField(null=True, blank=True)
+    last_checked_at = models.DateTimeField(null=True, blank=True)
+    created_at = models.DateTimeField(auto_now_add=True)
+    updated_at = models.DateTimeField(auto_now=True)
+
+    class Meta:
+        ordering = ['-id']
+
+    def __str__(self):
+        return f'Payment {self.pk}: KES {self.amount} ({self.status})'

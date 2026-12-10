@@ -3,6 +3,7 @@ from rest_framework.routers import DefaultRouter
 
 from . import views
 from . import ai_views
+from . import billing_views
 from . import chat_views
 from . import circle_views
 from . import community_views
@@ -27,6 +28,30 @@ router.register(r'bookings', views.BookingViewSet, basename='booking')
 
 urlpatterns = [
     path('', include(router.urls)),
+
+    path(
+        'billing/plans/',
+        billing_views.PlansView.as_view(),
+        name='billing-plans'
+    ),
+
+    path(
+        'billing/checkout/',
+        billing_views.CheckoutView.as_view(),
+        name='billing-checkout'
+    ),
+
+    path(
+        'billing/payments/<int:payment_id>/',
+        billing_views.PaymentStatusView.as_view(),
+        name='billing-payment'
+    ),
+
+    path(
+        'billing/payments/callback/<str:token>/',
+        billing_views.PaymentCallbackView.as_view(),
+        name='billing-callback'
+    ),
 
     path(
         'circles/<int:circle_id>/chat/',
