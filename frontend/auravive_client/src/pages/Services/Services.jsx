@@ -56,21 +56,32 @@ const Services = () => {
 
   return (
     <div className="min-h-screen bg-gray-50 pt-16">
-      {/* Hero Section */}
-      <section className="bg-white py-20 px-4 border-b border-gray-100">
-        <div className="max-w-4xl mx-auto text-center">
+    
+            {/* Hero Section */}
+      <section className="relative bg-gray-900 py-32 px-4 overflow-hidden">
+        {/* Background Image with Overlay */}
+        <div className="absolute inset-0">
+          <img 
+            src="https://images.unsplash.com/photo-1499209974431-9dddcece7f88?w=1920&q=80" 
+            alt="Peaceful wellness background" 
+            className="w-full h-full object-cover opacity-40"
+          />
+          <div className="absolute inset-0 bg-gradient-to-br from-indigo-950/90 via-purple-900/80 to-gray-900/90"></div>
+        </div>
+
+        <div className="max-w-4xl mx-auto text-center relative z-10">
           <motion.div 
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6 }}
           >
-            <span className="inline-block bg-indigo-50 text-indigo-700 px-4 py-1.5 rounded-full text-sm font-semibold mb-6 tracking-wide">
+            <span className="inline-block bg-white/10 backdrop-blur-sm border border-white/20 text-white px-4 py-1.5 rounded-full text-sm font-semibold mb-6 tracking-wide">
               Our Services
             </span>
-            <h1 className="text-4xl md:text-5xl font-bold text-gray-900 mb-6 tracking-tight">
+            <h1 className="text-4xl md:text-6xl font-bold text-white mb-6 tracking-tight">
               Holistic Support for Your Mind
             </h1>
-            <p className="text-lg md:text-xl text-gray-600 leading-relaxed max-w-2xl mx-auto">
+            <p className="text-lg md:text-xl text-gray-200 leading-relaxed max-w-2xl mx-auto font-light">
               We combine human connection and artificial intelligence to provide a complete ecosystem of mental wellness support.
             </p>
           </motion.div>
