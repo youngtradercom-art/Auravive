@@ -45,24 +45,31 @@ const About = () => {
 
   return (
     <div className="min-h-screen bg-gray-50 pt-16">
-      {/* Hero Section */}
-      <section className="relative bg-white py-24 px-4 border-b border-gray-100 overflow-hidden">
-        {/* Subtle background glow */}
-        <div className="absolute top-0 right-0 w-96 h-96 bg-indigo-50 rounded-full blur-3xl -mr-40 -mt-40 opacity-60 pointer-events-none"></div>
-        
+           {/* Hero Section */}
+      <section className="relative bg-gray-900 py-32 px-4 overflow-hidden">
+        {/* Background Image with Overlay */}
+        <div className="absolute inset-0">
+          <img 
+            src="https://images.unsplash.com/photo-1518241353330-0f7941c2d9b5?w=1920&q=80" 
+            alt="Serene mountain landscape" 
+            className="w-full h-full object-cover opacity-40"
+          />
+          <div className="absolute inset-0 bg-gradient-to-br from-indigo-950/90 via-purple-900/80 to-gray-900/90"></div>
+        </div>
+
         <div className="max-w-4xl mx-auto text-center relative z-10">
           <motion.div 
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6 }}
           >
-            <span className="inline-block bg-indigo-50 text-indigo-700 px-4 py-1.5 rounded-full text-sm font-semibold mb-6 tracking-wide">
+            <span className="inline-block bg-white/10 backdrop-blur-sm border border-white/20 text-white px-4 py-1.5 rounded-full text-sm font-semibold mb-6 tracking-wide">
               Our Story
             </span>
-            <h1 className="text-4xl md:text-6xl font-bold text-gray-900 mb-6 tracking-tight">
+            <h1 className="text-4xl md:text-6xl font-bold text-white mb-6 tracking-tight">
               About Auravive
             </h1>
-            <p className="text-lg md:text-xl text-gray-600 leading-relaxed max-w-3xl mx-auto font-light">
+            <p className="text-lg md:text-xl text-gray-200 leading-relaxed max-w-3xl mx-auto font-light">
               Auravive is a modern mental wellness platform designed to help people improve their emotional well-being 
               through self-reflection, mindfulness, community support, and access to professional resources.
             </p>
